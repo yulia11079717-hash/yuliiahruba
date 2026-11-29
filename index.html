@@ -252,6 +252,22 @@ body.on-project .h2-top{display:none}
 .bh i{font-style:normal;color:var(--accent);transition:transform .2s}
 .bh:hover{transform:translateY(-2px)}.bh:hover i{transform:translate(2px,-2px)}
 .pp-bh{display:flex;justify-content:center;padding:10px var(--pad) 40px}
+
+.gal img,.pp-cover img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;background:#0b0b0b;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;color:#fff}
+.lb.open{opacity:1;visibility:visible}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);font-weight:600;font-size:15px;flex:0 0 auto}
+.lb-bar button{color:#fff;font:inherit;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;background:none;border:0;cursor:pointer;padding:8px 0}
+.lb-stage{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0 96px;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-drag:none;transition:opacity .2s}
+.lb.zoom .lb-stage{overflow:auto;display:block;padding:0;touch-action:auto;-webkit-overflow-scrolling:touch}
+.lb.zoom .lb-stage img{max-width:none;max-height:none;width:200%;height:auto;cursor:zoom-out}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:0;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-nav:hover{background:var(--accent);color:var(--ink)}
+.lb-prev{left:var(--pad)}.lb-next{right:var(--pad)}
+.lb.zoom .lb-nav{display:none}
+.lb-hint{text-align:center;font-size:13px;color:#999;padding:10px var(--pad) 16px;flex:0 0 auto}
+@media (max-width:760px){.lb-nav{display:none}.lb-stage{padding:0}.lb.zoom .lb-stage img{width:auto;height:100%}}
 @keyframes fd{from{opacity:0;transform:translateY(10px)}}
 
 /* ============ FOOTER — Alaïa ============ */
@@ -487,7 +503,7 @@ const P = [
    tags:["Ecommerce","UX & UI Design","Figma","Web Design","User Experience Design"],
    desc:"As a UI UX Designer, I created a premium e-commerce website design in Figma for Elm & Forge, a minimalist apparel brand with a “less, but better” philosophy. My UX process: competitor analysis, user personas, CJM, sitemap, user flow and wireframes, then moodboard, styleboard, UI kit and animation. Concept “Natural Weave”: a grid system inspired by fabric. Result: an editorial, minimalist web design with clear navigation, storytelling and trust elements built to drive conversion and customer loyalty.",
    blocks:[["UX process",["Competitor analysis and user personas","Customer journey map, sitemap and user flow","Wireframes, moodboard, styleboard, UI kit and animation"]],["Concept","“Natural Weave” — a grid system inspired by fabric."],["Result","An editorial, minimalist web design with clear navigation, storytelling and trust elements built to drive conversion and customer loyalty."]]},
-  {id:"pafory", name:"Pafory", pn:"paf", label:"Pafory", cat:"Subscription E‑commerce", plat:"Web + Mobile", gallery:13,
+  {id:"pafory", name:"Pafory", pn:"paf", label:"Pafory", cat:"Subscription E‑commerce", plat:"Web + Mobile", gallery:12,
    upTitle:"UI UX Designer for Subscription Ecommerce Website Redesign | Figma",
    role:"UI UX Designer, Web Designer, Mobile UI Designer, Figma Designer",
    tags:["Website Redesign","Responsive Design","UX & UI Design","Mobile UI Design"],
@@ -520,10 +536,10 @@ const P = [
    blocks:[["Problem","The website had decent traffic — 150,000 views per month — but minimal conversions. Users visited product pages and left without buying: something scared them off."],["Goal","Find out what turns users off through in‑depth interviews with the target audience, and simplify the interface so the site inspires trust instead of looking like a scam."],["Process · 5 weeks",["Research (3 days): brief, desk research, competitor analysis","UX stage (2 weeks): in‑depth user interviews, survey research, user flow, wireframing","UI design (2 weeks): interactive prototype and visual interface design","Usability testing (1 week): user feedback to find and fix usability issues"]],["Screens",["Home, catalogue and blog","Product page, product details and “You may like”","Reviews and review list","Mobile home, catalogue, blog, product card and reviews"]],["Result","A simplified, trustworthy e‑commerce design with clear navigation, trust elements and a smoother path to purchase — built to turn existing traffic into buyers."]]}
 ];
 const SOON=[];
-const HERO={"elm-forge":[1400,763],"suppdog":[1400,980],"time-tracker":[1400,1050],"pafory":[1400,1050],"lapunzel":[1400,805],"vidtam":[1400,1003]};
+const HERO={"elm-forge":[1400,763],"suppdog":[1400,980],"time-tracker":[1400,1050],"pafory":[1400,842],"lapunzel":[1400,805],"vidtam":[1400,1003]};
 const heroImg=(p,cls="")=>`<img class="${cls}" src="images/hero/${p.id}.jpg?v=${V}" alt="${p.name}" width="${HERO[p.id][0]}" height="${HERO[p.id][1]}" loading="lazy">`;
 
-const V="20261129";
+const V="20261130";
 const img = (p,f) => `images/${p.id}/${f}?v=${V}`;
 const pad2 = n => String(n).padStart(2,'0');
 
@@ -533,7 +549,7 @@ function panel(p, file="cover.jpg"){
 }
 
 // hero card stack
-const ST=[["lapunzel",1400,805],["time-tracker",1400,1050],["suppdog",1400,980],["vidtam",1400,1003],["pafory",1400,1050],["elm-forge",1400,763]];
+const ST=[["lapunzel",1400,805],["time-tracker",1400,1050],["suppdog",1400,980],["vidtam",1400,1003],["pafory",1400,842],["elm-forge",1400,763]];
 document.getElementById('stack').innerHTML=ST.map(([id,w,h])=>{const p=P.find(x=>x.id===id);return `<a class="sc" data-pos="${ST.findIndex(x=>x[0]===id)}" href="#${id}" aria-label="${p.name}" style="aspect-ratio:${w}/${h}"><img src="images/hero/${id}.jpg?v=${V}" alt="${p.name} — ${p.kind||p.cat}"></a>`;}).join('');
 (()=>{const st=document.getElementById('stack');let hover=false;st.addEventListener('mouseenter',()=>hover=true);st.addEventListener('mouseleave',()=>hover=false);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -628,6 +644,35 @@ document.getElementById('brief').addEventListener('submit',e=>{
 document.getElementById('cpBrief').addEventListener('click',async e=>{
   try{ await navigator.clipboard.writeText(`To: ${MAIL}\n\n${BRIEF}`); e.target.textContent='Copied ✓'; }catch(_){ e.target.textContent='Copy blocked'; }
 });
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-bar"><span id="lbCount">1 / 1</span><button type="button" id="lbClose">Close ✕</button></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous">←</button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next">→</button>
+  <div class="lb-hint" id="lbHint">Tap the image to zoom · swipe for next</div>
+</div>
+<script>
+// Lightbox: click any project image to see it full screen
+(()=>{const lb=document.getElementById('lb'),im=document.getElementById('lbImg'),st=document.getElementById('lbStage'),ct=document.getElementById('lbCount'),hint=document.getElementById('lbHint');
+ let list=[],k=0;
+ const isMob=()=>matchMedia('(max-width:760px)').matches;
+ const setHint=()=>{const z=lb.classList.contains('zoom');hint.textContent=z?(isMob()?'Drag to look around · tap to zoom out':'Scroll to look around · click to zoom out'):(isMob()?'Tap to zoom in · swipe for next':'Click to zoom in · use ← → keys');};setHint();
+ function show(i){k=(i+list.length)%list.length;lb.classList.remove('zoom');setHint();im.src=list[k].currentSrc||list[k].src;im.alt=list[k].alt;ct.textContent=(k+1)+' / '+list.length;}
+ function open(el){list=[...document.querySelectorAll('#project-view .pp-cover img, #project-view .gal img')];show(Math.max(0,list.indexOf(el)));lb.classList.add('open');document.documentElement.style.overflow='hidden';}
+ function close(){lb.classList.remove('open','zoom');document.documentElement.style.overflow='';}
+ document.addEventListener('click',e=>{const t=e.target.closest('#project-view .gal img, #project-view .pp-cover img');if(t){e.preventDefault();open(t);}});
+ im.addEventListener('click',e=>{e.stopPropagation();const r=e.offsetX/(im.clientWidth||1),ry=e.offsetY/(im.clientHeight||1);const z=lb.classList.toggle('zoom');setHint();if(z){requestAnimationFrame(()=>{st.scrollLeft=Math.max(0,(st.scrollWidth-st.clientWidth)*Math.min(1,Math.max(0,r)));st.scrollTop=Math.max(0,(st.scrollHeight-st.clientHeight)*Math.min(1,Math.max(0,ry)));});}});
+ st.addEventListener('click',e=>{if(e.target===st&&!lb.classList.contains('zoom'))close();});
+ document.getElementById('lbClose').onclick=close;
+ document.getElementById('lbPrev').onclick=()=>show(k-1);
+ document.getElementById('lbNext').onclick=()=>show(k+1);
+ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(k+1);else if(e.key==='ArrowLeft')show(k-1);});
+ let x0=null,y0=0;
+ st.addEventListener('touchstart',e=>{if(lb.classList.contains('zoom')||e.touches.length>1){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ st.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(k+(dx<0?1:-1));else if(dy>90&&Math.abs(dy)>Math.abs(dx))close();});
+ addEventListener('hashchange',close);
+})();
 </script>
 </body>
 </html>
