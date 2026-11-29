@@ -32,6 +32,8 @@ img{display:block;max-width:100%}
 .burger{width:44px;display:grid;gap:9px;padding:6px 0}
 .burger i{display:block;height:2px;background:var(--ink)}
 .side .vt{writing-mode:vertical-rl;font-weight:600;font-size:30px;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:14px}
+.side a.vt{color:inherit;text-decoration:none;cursor:pointer;transition:opacity .2s}
+.side a.vt:hover{opacity:.6}
 .side .vt .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);display:inline-block}
 .topnav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:40px;padding-bottom:18px}
 .logo{font-weight:800;font-size:34px;line-height:.86;letter-spacing:-.045em}
@@ -246,6 +248,10 @@ body.on-project .h2-top{display:none}
 .pbody h3{font-size:clamp(30px,3.6vw,56px);font-weight:600;letter-spacing:-.05em;line-height:1;margin-bottom:16px}
 .pbody p{font-size:17px;color:#333;max-width:46ch}
 .fade{animation:fd .5s ease}
+.bh{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:14px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:-.01em;transition:transform .2s}
+.bh i{font-style:normal;color:var(--accent);transition:transform .2s}
+.bh:hover{transform:translateY(-2px)}.bh:hover i{transform:translate(2px,-2px)}
+.pp-bh{display:flex;justify-content:center;padding:10px var(--pad) 40px}
 @keyframes fd{from{opacity:0;transform:translateY(10px)}}
 
 /* ============ FOOTER — Alaïa ============ */
@@ -280,6 +286,8 @@ body.on-project .h2-top{display:none}
 .pp-hero .idx{grid-column:1/-1;font-weight:600;font-size:15px;color:#8a8a8a}
 .pp-hero h1{grid-column:1/span 9;font-weight:800;font-size:clamp(60px,11vw,190px);letter-spacing:-.065em;line-height:.82;text-transform:uppercase}
 .pp-hero .uw{grid-column:1/span 7;font-weight:600;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.03em;color:#555;margin-top:10px}
+.pp-hero .bh{grid-column:10/-1;justify-self:end;align-self:end;white-space:nowrap;margin-top:0}
+@media (max-width:980px){.pp-hero .bh{grid-column:1/-1;justify-self:start;margin-top:8px}}
 .pp-cover{position:relative;margin:0 var(--pad);overflow:hidden}
 .pp-cover img{display:block;width:100%;height:auto}
 .pp-facts{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding:6vh var(--pad);border-bottom:1px solid #e7e7e7}
@@ -358,7 +366,7 @@ body.on-project .h2-top{display:none}
 </div>
 <div class="page">
 <aside class="side" aria-label="Status"><div class="side-in">
-  <span class="vt"><span class="dot"></span>Open for new projects</span>
+  <a class="vt" href="#contact" title="Start a project"><span class="dot"></span>Open for new projects</a>
 </div></aside>
 
 <!-- ===================== HOME ===================== -->
@@ -460,7 +468,7 @@ body.on-project .h2-top{display:none}
     </form>
     <div class="cols">
       
-      <div><b>Projects</b><a href="#elm-forge">Elm &amp; Forge</a><a href="#suppdog">Suppdog</a><a href="#time-tracker">Time Tracker</a><a href="#pafory">Pafory</a><a href="#lapunzel">Lapunzel</a><a href="#vidtam">VidTam</a></div>
+      <div><b>Projects</b><a href="#elm-forge">Elm &amp; Forge</a><a href="#pafory">Pafory</a><a href="#vidtam">VidTam</a><a href="#suppdog">Suppdog</a><a href="#time-tracker">Time Tracker</a><a href="#lapunzel">Lapunzel</a></div>
       <div><b>Services</b><span>E‑commerce &amp; CRO</span><span>Web design</span><span>Mobile &amp; SaaS</span><span>Design systems</span></div>
       <div><b>Navigate</b><a href="#home">Home</a><a href="#projects">Projects</a><a href="#numbers">Numbers</a><a href="#process">Process</a></div>
       <div><b>Follow &amp; hire</b><a href="https://www.behance.net/yuliiahruba" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.fiverr.com/s/8xyBvEE" target="_blank" rel="noopener">Fiverr ↗</a><a href="https://www.upwork.com/freelancers/~01eb8727eeabdfa0cb" target="_blank" rel="noopener">Upwork ↗</a></div>
@@ -473,12 +481,25 @@ body.on-project .h2-top{display:none}
 const UP = "https://www.upwork.com/freelancers/~01eb8727eeabdfa0cb";
 // Images: put files in images/<project-id>/ — cover.jpg plus g01.jpg, g02.jpg … (count = gallery).
 const P = [
-  {id:"elm-forge", name:"Elm & Forge", pn:"elm", label:"Natural Weave", cat:"Fashion E‑commerce", plat:"Web", gallery:14,
+  {id:"elm-forge", behance:"https://www.behance.net/gallery/251071725/ELM-FORGE-E-COMMERCE-WEBSITE-DESIGN", name:"Elm & Forge", pn:"elm", label:"Natural Weave", cat:"Fashion E‑commerce", plat:"Web", gallery:14,
    upTitle:"UI UX Designer for Fashion Ecommerce Website | Figma | Web Design",
    role:"UI UX Designer, Web Designer, UX Researcher, Figma Designer",
    tags:["Ecommerce","UX & UI Design","Figma","Web Design","User Experience Design"],
    desc:"As a UI UX Designer, I created a premium e-commerce website design in Figma for Elm & Forge, a minimalist apparel brand with a “less, but better” philosophy. My UX process: competitor analysis, user personas, CJM, sitemap, user flow and wireframes, then moodboard, styleboard, UI kit and animation. Concept “Natural Weave”: a grid system inspired by fabric. Result: an editorial, minimalist web design with clear navigation, storytelling and trust elements built to drive conversion and customer loyalty.",
    blocks:[["UX process",["Competitor analysis and user personas","Customer journey map, sitemap and user flow","Wireframes, moodboard, styleboard, UI kit and animation"]],["Concept","“Natural Weave” — a grid system inspired by fabric."],["Result","An editorial, minimalist web design with clear navigation, storytelling and trust elements built to drive conversion and customer loyalty."]]},
+  {id:"pafory", name:"Pafory", pn:"paf", label:"Pafory", cat:"Subscription E‑commerce", plat:"Web + Mobile", gallery:13,
+   upTitle:"UI UX Designer for Subscription Ecommerce Website Redesign | Figma",
+   role:"UI UX Designer, Web Designer, Mobile UI Designer, Figma Designer",
+   tags:["Website Redesign","Responsive Design","UX & UI Design","Mobile UI Design"],
+   desc:"As a UI UX Designer, I led the e-commerce website redesign in Figma for Pafory, a perfume subscription service. Goal: make the website part of the product and clearly explain the subscription value. I designed 13 desktop screens plus responsive mobile UI design: shop by mood, a visual scent quiz with a personal profile, pricing plans and story-card reviews. Concept: perfume served like a cocktail, a bright, playful UI full of liquid motion. Result: a clear user flow from scent quiz to subscription plan.",
+   blocks:[["Goal","Make the website part of the product and clearly explain the subscription value."],["What I designed",["13 desktop screens plus responsive mobile UI","Shop by mood","A visual scent quiz with a personal profile","Pricing plans and story‑card reviews"]],["Concept","Perfume served like a cocktail — a bright, playful UI full of liquid motion."],["Result","A clear user flow from scent quiz to subscription plan."]]}
+,
+  {id:"vidtam", behance:"https://www.behance.net/gallery/219997131/VIDTAM-E-commerce-Landing-Page", name:"VidTam", pn:"vid", label:"VidTam", cat:"Fashion Marketplace", plat:"Web + Mobile", gallery:9,
+   upTitle:"UI UX Designer for Ecommerce Marketplace Landing Page | Figma | Web Design",
+   role:"UI UX Designer, Web Designer, Visual Designer",
+   tags:["Landing Page Design","Web Design","UX Research","Figma","Ecommerce Website"],
+   desc:"VidTam is an online marketplace of Ukrainian fashion brands. It connects local brands with a wider audience and encourages shoppers to buy from local manufacturers. I designed a user-friendly landing page in Figma that boosts brand visibility, makes shopping easy and enjoyable, drives direct purchases on brand websites and invites small and medium-sized businesses to join.",
+   blocks:[["Goal","Create a user‑friendly marketplace landing page that boosts brand visibility, drives direct purchases on brand websites and invites small and medium‑sized businesses to join."],["Process",["UX research: user needs and market demand for local products","Wireframing: page structure and user flow","UI/UX prototyping: high‑fidelity Figma prototype with intuitive navigation","Usability testing to refine the design and user experience"]],["Landing page",["Hero and “How VidTam works” in 3 steps: browse brands, go to the brand's website, place your order","“New brands on VidTam” and a live brand counter","“We work to get you recognized” with an “Add your brand to the platform” call to action"]],["Dynamic logo","The number in the logo shows the live count of brands on the marketplace — for example, “101 brands already on VidTam”."],["Visual identity","Identity and motion created in Photoshop, Illustrator and After Effects."],["Result","A modern, minimalist landing page with a clear 3‑step user flow — from browsing brands to ordering on the brand's own website."]]},
   {id:"suppdog", name:"Suppdog", pn:"sup", label:"Probiotics+", cat:"CRO · Product Page", plat:"Mobile web", gallery:9,
    upTitle:"UI UX Designer for Ecommerce Product Page Redesign | CRO | Mobile UI",
    role:"UI UX Designer, CRO Designer, Mobile UI Designer, Ecommerce Web Designer, UX Auditor",
@@ -491,31 +512,18 @@ const P = [
    tags:["Mobile App Design","Mobile UI Design","UI/UX Prototyping","UX & UI Design","Figma"],
    desc:"As a UI UX Designer, I designed a dark-mode time tracking mobile app for iOS and Android in Figma (UI/UX test task for ZentixSoft). Goal: one tap to start a timer, tasks at a glance and easy editing of logged time. I mapped the user flow, then built high-fidelity mobile UI design screens, a reusable component library with all states and a clickable prototype. To test the design system, I added 6 more screens: onboarding, timer, week view, reports, projects and settings. Result: a scalable productivity app UI with one clear accent and states designed upfront.",
    blocks:[["Goal","One tap to start a timer, tasks at a glance and easy editing of logged time."],["Process",["Mapped the user flow","High‑fidelity mobile UI screens","Reusable component library with all states","Clickable prototype"]],["Design system test","6 more screens: onboarding, timer, week view, reports, projects and settings."],["Result","A scalable productivity app UI with one clear accent and states designed upfront."]]},
-  {id:"pafory", name:"Pafory", pn:"paf", label:"Pafory", cat:"Subscription E‑commerce", plat:"Web + Mobile", gallery:15,
-   upTitle:"UI UX Designer for Subscription Ecommerce Website Redesign | Figma",
-   role:"UI UX Designer, Web Designer, Mobile UI Designer, Figma Designer",
-   tags:["Website Redesign","Responsive Design","UX & UI Design","Mobile UI Design"],
-   desc:"As a UI UX Designer, I led the e-commerce website redesign in Figma for Pafory, a perfume subscription service. Goal: make the website part of the product and clearly explain the subscription value. I designed 13 desktop screens plus responsive mobile UI design: shop by mood, a visual scent quiz with a personal profile, pricing plans and story-card reviews. Concept: perfume served like a cocktail, a bright, playful UI full of liquid motion. Result: a clear user flow from scent quiz to subscription plan.",
-   blocks:[["Goal","Make the website part of the product and clearly explain the subscription value."],["What I designed",["13 desktop screens plus responsive mobile UI","Shop by mood","A visual scent quiz with a personal profile","Pricing plans and story‑card reviews"]],["Concept","Perfume served like a cocktail — a bright, playful UI full of liquid motion."],["Result","A clear user flow from scent quiz to subscription plan."]]}
-,
-  {id:"lapunzel", name:"Lapunzel", pn:"lap", label:"Lapunzel", cat:"Pet Cosmetics E‑commerce", plat:"Web + Mobile", gallery:10,
+  {id:"lapunzel", behance:"https://www.behance.net/gallery/203627935/Lapunzel-UXUI-redesign", name:"Lapunzel", pn:"lap", label:"Lapunzel", cat:"Pet Cosmetics E‑commerce", plat:"Web + Mobile", gallery:10,
    upTitle:"UI UX Designer for Pet Ecommerce Website Redesign | Figma | Web Design",
    role:"UI UX Designer, UX Researcher, Web Designer, Figma Designer",
    tags:["Website Redesign","UX Research","Figma","UX & UI Design","Conversion Rate Optimization"],
    desc:"As a UI UX Designer, I led a website redesign in Figma for Lapunzel, a pet cosmetics e-commerce brand. Problem: 150,000 monthly views but low conversion. Goal: find what stops users from buying and build trust. In 5 weeks I ran UX research (desk research, competitor analysis, in-depth interviews, surveys), mapped the user flow, created wireframes, an interactive prototype and the UI design, then ran usability testing. Result: a simplified, trustworthy e-commerce web design focused on conversion rate optimization.",
-   blocks:[["Problem","The website had decent traffic — 150,000 views per month — but minimal conversions. Users visited product pages and left without buying: something scared them off."],["Goal","Find out what turns users off through in‑depth interviews with the target audience, and simplify the interface so the site inspires trust instead of looking like a scam."],["Process · 5 weeks",["Research (3 days): brief, desk research, competitor analysis","UX stage (2 weeks): in‑depth user interviews, survey research, user flow, wireframing","UI design (2 weeks): interactive prototype and visual interface design","Usability testing (1 week): user feedback to find and fix usability issues"]],["Screens",["Home, catalogue and blog","Product page, product details and “You may like”","Reviews and review list","Mobile home, catalogue, blog, product card and reviews"]],["Result","A simplified, trustworthy e‑commerce design with clear navigation, trust elements and a smoother path to purchase — built to turn existing traffic into buyers."]]},
-  {id:"vidtam", name:"VidTam", pn:"vid", label:"VidTam", cat:"Fashion Marketplace", plat:"Web + Mobile", gallery:9,
-   upTitle:"UI UX Designer for Ecommerce Marketplace Landing Page | Figma | Web Design",
-   role:"UI UX Designer, Web Designer, Visual Designer",
-   tags:["Landing Page Design","Web Design","UX Research","Figma","Ecommerce Website"],
-   desc:"VidTam is an online marketplace of Ukrainian fashion brands. It connects local brands with a wider audience and encourages shoppers to buy from local manufacturers. I designed a user-friendly landing page in Figma that boosts brand visibility, makes shopping easy and enjoyable, drives direct purchases on brand websites and invites small and medium-sized businesses to join.",
-   blocks:[["Goal","Create a user‑friendly marketplace landing page that boosts brand visibility, drives direct purchases on brand websites and invites small and medium‑sized businesses to join."],["Process",["UX research: user needs and market demand for local products","Wireframing: page structure and user flow","UI/UX prototyping: high‑fidelity Figma prototype with intuitive navigation","Usability testing to refine the design and user experience"]],["Landing page",["Hero and “How VidTam works” in 3 steps: browse brands, go to the brand's website, place your order","“New brands on VidTam” and a live brand counter","“We work to get you recognized” with an “Add your brand to the platform” call to action"]],["Dynamic logo","The number in the logo shows the live count of brands on the marketplace — for example, “101 brands already on VidTam”."],["Visual identity","Identity and motion created in Photoshop, Illustrator and After Effects."],["Result","A modern, minimalist landing page with a clear 3‑step user flow — from browsing brands to ordering on the brand's own website."]]}
+   blocks:[["Problem","The website had decent traffic — 150,000 views per month — but minimal conversions. Users visited product pages and left without buying: something scared them off."],["Goal","Find out what turns users off through in‑depth interviews with the target audience, and simplify the interface so the site inspires trust instead of looking like a scam."],["Process · 5 weeks",["Research (3 days): brief, desk research, competitor analysis","UX stage (2 weeks): in‑depth user interviews, survey research, user flow, wireframing","UI design (2 weeks): interactive prototype and visual interface design","Usability testing (1 week): user feedback to find and fix usability issues"]],["Screens",["Home, catalogue and blog","Product page, product details and “You may like”","Reviews and review list","Mobile home, catalogue, blog, product card and reviews"]],["Result","A simplified, trustworthy e‑commerce design with clear navigation, trust elements and a smoother path to purchase — built to turn existing traffic into buyers."]]}
 ];
 const SOON=[];
 const HERO={"elm-forge":[1400,763],"suppdog":[1400,980],"time-tracker":[1400,1050],"pafory":[1400,1050],"lapunzel":[1400,805],"vidtam":[1400,1003]};
 const heroImg=(p,cls="")=>`<img class="${cls}" src="images/hero/${p.id}.jpg?v=${V}" alt="${p.name}" width="${HERO[p.id][0]}" height="${HERO[p.id][1]}" loading="lazy">`;
 
-const V="20261118";
+const V="20261129";
 const img = (p,f) => `images/${p.id}/${f}?v=${V}`;
 const pad2 = n => String(n).padStart(2,'0');
 
@@ -525,7 +533,7 @@ function panel(p, file="cover.jpg"){
 }
 
 // hero card stack
-const ST=[["vidtam",1400,1003],["lapunzel",1400,805],["pafory",1400,1050],["time-tracker",1400,1050],["suppdog",1400,980],["elm-forge",1400,763]];
+const ST=[["lapunzel",1400,805],["time-tracker",1400,1050],["suppdog",1400,980],["vidtam",1400,1003],["pafory",1400,1050],["elm-forge",1400,763]];
 document.getElementById('stack').innerHTML=ST.map(([id,w,h])=>{const p=P.find(x=>x.id===id);return `<a class="sc" data-pos="${ST.findIndex(x=>x[0]===id)}" href="#${id}" aria-label="${p.name}" style="aspect-ratio:${w}/${h}"><img src="images/hero/${id}.jpg?v=${V}" alt="${p.name} — ${p.kind||p.cat}"></a>`;}).join('');
 (()=>{const st=document.getElementById('stack');let hover=false;st.addEventListener('mouseenter',()=>hover=true);st.addEventListener('mouseleave',()=>hover=false);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -544,7 +552,7 @@ function renderProject(i){
   const p=P[i], nx=P[(i+1)%P.length];
   const g=Array.from({length:p.gallery},(_,k)=>`<img src="${img(p,'g'+pad2(k+1)+'.jpg')}" alt="${p.name} — screen ${k+1}" loading="lazy" onerror="if(!this.dataset.f&&/\.jpg/.test(this.src)){this.dataset.f=1;this.src=this.src.replace('.jpg','.png')}else this.remove()">`).join('');
   body.innerHTML=`
-    <section class="pp-hero"><span class="idx">${pad2(i+1)} / ${pad2(P.length)} — ${p.cat}</span><h1>${p.name}</h1><p class="uw">${p.upTitle}</p></section>
+    <section class="pp-hero"><span class="idx">${pad2(i+1)} / ${pad2(P.length)} — ${p.cat}</span><h1>${p.name}</h1><p class="uw">${p.upTitle}</p>${p.behance?`<a class="bh" href="${p.behance}" target="_blank" rel="noopener">View full case on Behance <i>↗</i></a>`:""}</section>
     <div class="pp-cover">${heroImg(p)}</div>
     <section class="pp-facts">
       <div><b>Role</b>${p.role}</div><div><b>Category</b>${p.cat}</div><div><b>Platform</b>${p.plat}</div>
@@ -553,6 +561,7 @@ function renderProject(i){
     <section class="pp-desc"><h2>Project overview</h2><p class="txt">${p.desc}</p></section>
     <section class="pp-blocks">${p.blocks.map(([h,c])=>`<div class="pb"><h3>${h}</h3><div class="c">${Array.isArray(c)?`<ul>${c.map(x=>`<li>${x}</li>`).join('')}</ul>`:c}</div></div>`).join('')}</section>
     <section class="gal">${g}</section>
+    ${p.behance?`<div class="pp-bh">${p.behance?`<a class="bh" href="${p.behance}" target="_blank" rel="noopener">View full case on Behance <i>↗</i></a>`:""}</div>`:""}
     <div class="pp-next"><span>Next project</span><a href="#${nx.id}">${nx.name} ↘</a></div>`;
   document.querySelectorAll('#ppTabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===p.id));
   document.title=`${p.name} — Yuliia Hruba`;
